@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "provenance": {
     "source_title": "THE LAB",
     "source_url": "https://docs.google.com/document/d/1ZgFM7eiTgRzACesitM_N638TEOmPs6qoASvXznziMhY/edit",
@@ -7,7 +7,12 @@
     "prepared_date": "2026-12-09",
     "observation_dates": null,
     "date_warning": "Source capture dates inconsistent",
-    "live_verified": false
+    "live_verified": false,
+    "user_walkthrough": {
+      "date": "2026-12-09",
+      "status": "user-confirmed current information; not independently live verified",
+      "precedence": "Supersedes snapshot on explicitly confirmed software placement and execution mode; original VM hardware and observed ports remain historical."
+    }
   },
   "network": {
     "cidr": "192.168.1.0/24",
@@ -54,7 +59,8 @@
       "notes": [
         "AD unverified"
       ],
-      "verified_at": null
+      "verified_at": null,
+      "inventory_id": "vm100"
     },
     {
       "vmid": 101,
@@ -73,7 +79,8 @@
         "Stopped snapshot",
         "Template status unknown"
       ],
-      "verified_at": null
+      "verified_at": null,
+      "inventory_id": "vm101"
     },
     {
       "vmid": 102,
@@ -101,7 +108,8 @@
         "Root filesystem 100% full at capture",
         "Startup definitions and data flow unknown"
       ],
-      "verified_at": null
+      "verified_at": null,
+      "inventory_id": "vm102"
     },
     {
       "vmid": 103,
@@ -128,7 +136,8 @@
       ],
       "notes": [
         "Duplicate hostname and machine ID with VM104",
-        "Host Node9000 relationship to demo-api unverified"
+        "Host Node9000 relationship to demo-api unverified",
+        "Historical webhook observation excluded from tracked application scope; no claim of uninstall or disablement"
       ],
       "verified_at": null,
       "containers_observed": [
@@ -167,7 +176,8 @@
           "role": "second cloudflared container",
           "routes": null
         }
-      ]
+      ],
+      "inventory_id": "vm103"
     },
     {
       "vmid": 104,
@@ -195,17 +205,319 @@
         ".241 static; .183 DHCP observed",
         "Duplicate hostname and machine ID with VM103",
         "Separate Health Helper process unverified",
-        "Docker ownership and Jenkins definitions unknown"
+        "Docker ownership and Jenkins definitions unknown",
+        "Historical webhook observation excluded from tracked application scope; no claim of uninstall or disablement"
       ],
+      "verified_at": null,
+      "inventory_id": "vm104"
+    },
+    {
+      "inventory_id": "nfs-vm",
+      "vmid": null,
+      "node": null,
+      "proxmox_name": null,
+      "hostname": null,
+      "ips": [],
+      "mac": null,
+      "cores": null,
+      "memory_mib": null,
+      "disk_size_source": null,
+      "os": null,
+      "role_user_confirmed": "Separate NFS VM hosting Nextcloud in Docker",
+      "role_details": null,
+      "storage_mounts_verified": false,
       "verified_at": null
     }
   ],
-  "planned_workloads": [
+  "planned_workloads": [],
+  "backup_coverage": null,
+  "software": [
     {
-      "name": "nextcloud",
-      "placement": null,
-      "status": "requested; absent from snapshot"
+      "id": "jenkins",
+      "name": "Jenkins",
+      "placement": "vm104",
+      "execution_mode": "host_os",
+      "purpose": "SSH health checks on dev VM and redeployment of failed services through an API",
+      "connectivity": {
+        "ssh_target": "vm103",
+        "deployment_api": "identity/endpoint/auth unknown; distinct identity unresolved",
+        "jobs_targets_retry_policy": null
+      },
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "docker-dev",
+      "name": "Docker",
+      "placement": "vm103",
+      "execution_mode": "host_os",
+      "purpose": "Runs development application containers",
+      "connectivity": null,
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "docker-nfs",
+      "name": "Docker",
+      "placement": "nfs-vm",
+      "execution_mode": "host_os",
+      "purpose": "Runs Nextcloud containers",
+      "connectivity": null,
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "astro-calculator",
+      "name": "Astro calculator",
+      "placement": "vm103",
+      "execution_mode": "docker",
+      "purpose": "Calculator application",
+      "connectivity": {
+        "docker_network_group": "demo-and-calculators"
+      },
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "change-calculator",
+      "name": "Change calculator",
+      "placement": "vm103",
+      "execution_mode": "docker",
+      "purpose": "Calculator application",
+      "connectivity": {
+        "docker_network_group": "demo-and-calculators"
+      },
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "demo-api",
+      "name": "Demo API",
+      "placement": "vm103",
+      "execution_mode": "docker",
+      "purpose": "Demo API application",
+      "connectivity": {
+        "docker_network_group": "demo-and-calculators",
+        "cloudflare_tunnel": true
+      },
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "vstda-agent",
+      "name": "VSTDA agent",
+      "placement": "vm103",
+      "execution_mode": "docker",
+      "purpose": "VSTDA agent application",
+      "connectivity": {
+        "docker_network_group": "vstda",
+        "cloudflare_tunnel": true
+      },
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "nextcloud",
+      "name": "Nextcloud",
+      "placement": "nfs-vm",
+      "execution_mode": "docker",
+      "purpose": "Nextcloud application; detailed role and storage layout pending",
+      "connectivity": {
+        "cloudflare_tunnel": "present on host; topology unknown"
+      },
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "cloudflared-dev",
+      "name": "Cloudflare Tunnel / cloudflared",
+      "placement": "vm103",
+      "execution_mode": "docker_snapshot",
+      "purpose": "Connects development workloads to Cloudflare tunnels",
+      "connectivity": {
+        "network_groups": [
+          "vstda",
+          "demo-and-calculators"
+        ],
+        "exact_network_names": null,
+        "ingress_hostnames_tunnel_ids": null
+      },
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "cloudflared-nfs",
+      "name": "Cloudflare Tunnel / cloudflared",
+      "placement": "nfs-vm",
+      "execution_mode": null,
+      "purpose": "Tunnel connectivity on NFS/Nextcloud VM",
+      "connectivity": {
+        "topology": null
+      },
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "placement": "vm102",
+      "execution_mode": "host_os",
+      "purpose": "Provides dashboards",
+      "connectivity": null,
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "placement": "vm102",
+      "execution_mode": "host_os",
+      "purpose": "Metrics monitoring",
+      "connectivity": null,
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "alloy",
+      "name": "Grafana Alloy",
+      "placement": "vm102",
+      "execution_mode": null,
+      "purpose": "Monitoring/log collection component; exact flow unconfirmed",
+      "connectivity": null,
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "loki",
+      "name": "Loki",
+      "placement": "vm102",
+      "execution_mode": null,
+      "purpose": "Log backend observed on monitoring VM; distribution not newly confirmed",
+      "connectivity": null,
+      "source": "THE LAB snapshot",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "log-forwarding",
+      "name": "rsyslog / log forwarding",
+      "placement": "all VMs except nfs-vm per user; exact scope unconfirmed",
+      "execution_mode": null,
+      "purpose": "Log forwarding coverage described by user",
+      "connectivity": {
+        "windows_agent": null,
+        "loki_alloy_flow": null,
+        "ambiguity": "User said Loki rslog on every VM except NFS; this does not establish Loki installed on all VMs."
+      },
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "windows-dns",
+      "name": "Windows DNS",
+      "placement": "vm100",
+      "execution_mode": "host_os",
+      "purpose": "DNS service; Windows software/roles run on host OS, no containers",
+      "connectivity": null,
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "windows-exporter",
+      "name": "Windows Exporter",
+      "placement": "vm100",
+      "execution_mode": "host_os",
+      "purpose": "Windows host metrics exporter",
+      "connectivity": null,
+      "source": "user_walkthrough_2026-12-09",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "node-exporter",
+      "name": "Node Exporter",
+      "placement": [
+        "vm103",
+        "vm104"
+      ],
+      "execution_mode": null,
+      "purpose": "Linux host metrics exporter; exact current coverage unknown",
+      "connectivity": null,
+      "source": "THE LAB snapshot",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
+    },
+    {
+      "id": "smb-dfs",
+      "name": "SMB/DFS",
+      "placement": "vm100",
+      "execution_mode": "host_os_user_confirmed_for_windows_roles",
+      "purpose": "Windows file services observed; current role details unconfirmed",
+      "connectivity": null,
+      "source": "THE LAB snapshot; execution mode from user walkthrough",
+      "install_config_startup": null,
+      "health_update": null,
+      "data_backup_recovery": null
     }
   ],
-  "backup_coverage": null
+  "docker_network_groups": [
+    {
+      "id": "vstda",
+      "host": "vm103",
+      "members": [
+        "vstda-agent",
+        "VSTDA tunnel"
+      ],
+      "actual_network_name": null
+    },
+    {
+      "id": "demo-and-calculators",
+      "host": "vm103",
+      "members": [
+        "demo-api",
+        "change-calculator",
+        "astro-calculator",
+        "Demo API tunnel"
+      ],
+      "actual_network_name": null
+    }
+  ],
+  "unidentified_software": [
+    "Jenkins deployment API (do not conflate with Demo API or Python integration API)",
+    "Additional Grafana instances",
+    "Python integration API"
+  ]
 }

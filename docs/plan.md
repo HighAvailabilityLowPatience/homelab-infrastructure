@@ -4,11 +4,11 @@ Work one phase at a time. Record evidence and dates locally; stop at missing inf
 
 ## Phase 1 — Architecture and inventory (first milestone)
 
-- [ ] Review the five VM records against current read-only evidence; date every verification.
+- [ ] Review the five VMID-known records and identify the separate NFS/Nextcloud VM against current read-only evidence; date every verification.
 - [ ] Map High to its node IP; inventory the second node and confirm management URLs.
 - [ ] Resolve VM103/104 identity and VM104 dual addressing; confirm VM101 purpose/template status.
 - [ ] Check MonitorVM disk usage and agree a separate cleanup action if still full.
-- [ ] Confirm application placement, service owners, dependencies, and Nextcloud scope.
+- [ ] Confirm remaining service owners, dependencies, and NFS/Nextcloud storage and tunnel details.
 - [ ] Review architecture, inventory, and prioritized gaps together.
 
 Done when every documented machine has a confirmed identity or an explicit assigned follow-up, and the user has reviewed the map. No deployment is required for this milestone.
@@ -16,6 +16,8 @@ Done when every documented machine has a confirmed identity or an explicit assig
 ## Phase 2 — Capture existing operation
 
 - [ ] Capture sanitized Compose/systemd/Windows service definitions and startup order.
+- [ ] Clarify log-forwarding scope and Windows agent; verify NFS collection and document the missing-forwarding implementation task.
+- [ ] Identify Jenkins deployment API independently from Demo API and Python integration API; capture jobs, targets and retry behavior.
 - [ ] Record volumes, persistence, backup requirements, image versions and secret references.
 - [ ] Select one authoritative lifecycle definition per workload using the deployment template.
 - [ ] Locate Jenkins home/jobs/config and identify distro versus snap Docker ownership.
