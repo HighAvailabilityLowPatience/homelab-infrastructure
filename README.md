@@ -1,35 +1,50 @@
 # homelab-infrastructure
 
-A working home for understanding, documenting, and eventually operating the lab. Application source can stay in its own repositories; this repository records placement, dependencies, deployment definitions, health checks, and recovery procedures.
+This repository is the operating reference for the homelab: what runs where, how machines and shared services are configured, how applications are deployed and updated, and how failures are detected and recovered from. Application source code can remain in separate repositories; deployment records here connect that code to its runtime environment.
 
-**Start here:** complete [Phase 1: architecture and inventory](docs/plan.md). The first milestone is a reviewed map of what exists, not an automated rebuild.
+The repository is designed to cover the full lifecycle:
 
-## Lab at a glance
+- Document Proxmox nodes, VMs, networking, application placement, and dependencies.
+- Define infrastructure in Terraform and deliberately adopt existing VMs before managing changes.
+- Configure Linux and Windows hosts, shared services, and startup behavior.
+- Deploy and update applications through one authoritative lifecycle definition per workload.
+- Use Jenkins to run SSH health checks and a bounded application redeploy when appropriate.
+- Maintain separate operator-controlled Proxmox backup and restore procedures.
 
-The supplied THE LAB snapshot describes two Proxmox nodes and five VMs on node `High`: Windows services, a stopped playground, monitoring, development applications, and Jenkins. The network is `192.168.1.0/24`. Nextcloud is requested but has no confirmed placement.
+**Current contents:** architecture documentation, a machine-readable inventory snapshot, checklists, and templates. Runnable Terraform configurations, bootstrap scripts, deployments, health checks, and Jenkins pipelines are still to be added.
 
-These are historical observations, not live verified state. No host has been accessed or changed for this foundation. See [source and provenance](docs/source.md), [architecture](docs/architecture.md), [inventory](inventory/lab.json), and [gaps](docs/gaps.md).
+## Find your way around
 
-## Repository map
-
-| Folder | Purpose |
+| Directory | What is inside |
 | --- | --- |
-| `docs/` | Architecture, phased work, uncertainties, operating rules |
-| `inventory/` | Machine-readable snapshot with explicit unknowns |
-| `infrastructure/terraform/` | Future deliberate adoption of existing resources |
-| `bootstrap/` | Future Linux and Windows host setup |
-| `services/` | Shared host service configuration and startup documentation |
-| `deployments/` | Per-application deployment ownership and lifecycle records |
-| `health/` | Read-only checks and bounded application remediation |
-| `ci/jenkins/` | Future Jenkins orchestration |
-| `recovery/proxmox/` | Separate, deliberate VM backup and restore procedures |
+| [docs/](docs/) | [Architecture](docs/architecture.md), a [phased checklist](docs/plan.md), [known gaps](docs/gaps.md), and [inventory source details](docs/source.md). |
+| [inventory/](inventory/) | [lab.json](inventory/lab.json), containing the documented network, Proxmox nodes, five VMs, observed services and containers, and planned Nextcloud workload. The [inventory guide](inventory/README.md) explains unknown values and verification fields. |
+| [infrastructure/](infrastructure/) | [terraform/](infrastructure/terraform/), with guidance for selecting a provider and state backend, importing existing VMs, and reviewing plans before making changes. |
+| [bootstrap/](bootstrap/) | [linux/](bootstrap/linux/) and [windows/](bootstrap/windows/), with requirements for host setup: packages, users, remote access, firewall rules, mounts, and startup order. |
+| [services/](services/) | Shared service documentation grouped into [windows/](services/windows/) for DNS, file services, and management; [monitoring/](services/monitoring/) for metrics, dashboards, and logs; [jenkins/](services/jenkins/) for the Jenkins host service; and [development/](services/development/) for container runtime, webhooks, tunnels, and host utilities. Each guide identifies configuration and startup details to capture. |
+| [deployments/](deployments/) | Application-specific placement notes and a reusable [lifecycle template](deployments/TEMPLATE.md) for source revisions, images, dependencies, ports, storage, secret references, deployment commands, health checks, and rollback. |
+| [health/](health/) | [checks/](health/checks/) defines the requirements for read-only SSH checks. [remediation/](health/remediation/) defines limited application redeployment, including locking, cooldown, timeout, post-check, and escalation. |
+| [ci/](ci/) | [jenkins/](ci/jenkins/), describing how future pipelines will coordinate checks and invoke existing application deployment definitions. Jenkins host configuration belongs in `services/jenkins/`. |
+| [recovery/](recovery/) | [proxmox/](recovery/proxmox/), containing a backup and restore rehearsal checklist covering backup verification, isolated restore targets, data validation, cutover, and rollback. VM restore is a deliberate operator action, separate from application remediation. |
 
-Each folder contains guidance or a template. There are no functional Terraform resources, deploy scripts, or Jenkins jobs yet: required definitions have not been captured.
+### Application folders
 
-## Working rules
+Each folder currently contains a README describing known placement and missing deployment details:
 
-- Existing VMs must be adopted/imported deliberately; never implicitly recreated.
-- Assign one authoritative lifecycle definition to each workload. Jenkins invokes it rather than maintaining a competing deployment definition.
-- Keep secrets, Terraform state, backups, raw host dumps, Jenkins home, and tunnel credentials out of Git. Use secret-store references only.
-- Separate application redeployment from VM restore. Automatic health remediation must never restore or rebuild a VM.
-- Review the diff and secret exposure before any future publication. This foundation contains private network details. The user explicitly approved publication to this public repository on December 9, 2026 and plans to make it private separately. Review future additions for secrets before publication.
+| Folder | Application |
+| --- | --- |
+| [deployments/demo-api/](deployments/demo-api/) | API container on the development VM; host port mapping remains unconfirmed. |
+| [deployments/vstda-agent/](deployments/vstda-agent/) | VSTDA agent on the development VM; image and port observations are recorded, with tunnel routes still to confirm. |
+| [deployments/change-calculator/](deployments/change-calculator/) | Change calculator on the development VM. |
+| [deployments/astro-calculator/](deployments/astro-calculator/) | Astro calculator, recorded under the container name `astro_calc`, on the development VM. |
+| [deployments/nextcloud/](deployments/nextcloud/) | Planned Nextcloud deployment; placement and supporting services are undecided. |
+
+The root `.gitignore` excludes common secret files, Terraform state and local configuration, backups, and runtime data.
+
+## Using the repository
+
+Start with the [architecture overview](docs/architecture.md) and [inventory](inventory/lab.json), then follow the [phased checklist](docs/plan.md). The first milestone is to verify machine identities, service placement, and the [known gaps](docs/gaps.md). Inventory entries are historical observations, with unknowns marked explicitly; they are not a live status report.
+
+When documenting an application, use the [lifecycle template](deployments/TEMPLATE.md) and identify one authoritative deployment definition. Jenkins and remediation should invoke that definition. Record persistent data, startup dependencies, verification, and rollback alongside it.
+
+Existing VMs require planned adoption/import before Terraform management. Keep credentials, state, backups, and tunnel secrets outside Git; store only references to the secret source.
