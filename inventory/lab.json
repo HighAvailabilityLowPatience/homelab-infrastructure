@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "source_title": "THE LAB",
+    "source_url": "https://docs.google.com/document/d/1ZgFM7eiTgRzACesitM_N638TEOmPs6qoASvXznziMhY/edit",
+    "organized_date": "2026-11-25",
+    "prepared_date": "2026-12-09",
+    "observation_dates": null,
+    "date_warning": "Source capture dates inconsistent",
+    "live_verified": false
+  },
+  "network": {
+    "cidr": "192.168.1.0/24",
+    "gateway": "192.168.1.1",
+    "bridge": "vmbr0"
+  },
+  "proxmox": {
+    "node_ips": [
+      "192.168.1.215",
+      "192.168.1.217"
+    ],
+    "documented_guest_node": "High",
+    "high_node_ip": null,
+    "management_urls": [
+      "https://proxmox1.vireo.local:8006/",
+      null
+    ],
+    "second_url_warning": "Source repeated first URL; unverified",
+    "second_node_guests": null,
+    "ha_replication": null
+  },
+  "vms": [
+    {
+      "vmid": 100,
+      "node": "High",
+      "proxmox_name": "Windows-Server",
+      "hostname": null,
+      "ips": [
+        "192.168.1.225"
+      ],
+      "mac": "BC:24:11:9F:2B:70",
+      "cores": 4,
+      "memory_mib": 9000,
+      "disk_size_source": "60G",
+      "os": "Windows Server 2022 Standard Evaluation",
+      "state_snapshot": null,
+      "services_observed": [
+        "DNS",
+        "SMB/DFS",
+        "SSH",
+        "WinRM",
+        "windows_exporter:9182"
+      ],
+      "notes": [
+        "AD unverified"
+      ],
+      "verified_at": null
+    },
+    {
+      "vmid": 101,
+      "node": "High",
+      "proxmox_name": "DEV-PLAYGROUND",
+      "hostname": null,
+      "ips": [],
+      "mac": "BC:24:11:80:96:A2",
+      "cores": 2,
+      "memory_mib": 4096,
+      "disk_size_source": "52G",
+      "os": null,
+      "state_snapshot": "stopped",
+      "services_observed": [],
+      "notes": [
+        "Stopped snapshot",
+        "Template status unknown"
+      ],
+      "verified_at": null
+    },
+    {
+      "vmid": 102,
+      "node": "High",
+      "proxmox_name": "MonitorVM",
+      "hostname": "monitor",
+      "ips": [
+        "192.168.1.237"
+      ],
+      "mac": "BC:24:11:93:2A:2A",
+      "cores": 2,
+      "memory_mib": 4000,
+      "disk_size_source": "32G",
+      "os": "Ubuntu 24.04.5",
+      "state_snapshot": null,
+      "services_observed": [
+        "Prometheus:9090",
+        "Grafana:3000",
+        "rsyslog TCP:514",
+        "Loki loopback:3100/9095",
+        "Alloy loopback:12345"
+      ],
+      "notes": [
+        "Docker absent at capture",
+        "Root filesystem 100% full at capture",
+        "Startup definitions and data flow unknown"
+      ],
+      "verified_at": null
+    },
+    {
+      "vmid": 103,
+      "node": "High",
+      "proxmox_name": "Copy-of-VM-DEV-PLAYGROUND",
+      "hostname": "dev",
+      "ips": [
+        "192.168.1.236"
+      ],
+      "mac": "BC:24:11:F6:DF:67",
+      "cores": 2,
+      "memory_mib": 4096,
+      "disk_size_source": "52G",
+      "os": "Ubuntu 24.04.5",
+      "state_snapshot": null,
+      "services_observed": [
+        "snap Docker",
+        "containerd",
+        "webhook",
+        "node_exporter:9100",
+        "SSH",
+        "rsyslog",
+        "cron"
+      ],
+      "notes": [
+        "Duplicate hostname and machine ID with VM104",
+        "Host Node9000 relationship to demo-api unverified"
+      ],
+      "verified_at": null,
+      "containers_observed": [
+        {
+          "name": "change-calculator",
+          "image": null,
+          "host_port": 80,
+          "container_port": 8888
+        },
+        {
+          "name": "astro_calc",
+          "image": null,
+          "host_port": 2134,
+          "container_port": 8888
+        },
+        {
+          "name": "demo-api",
+          "image": "demoapi-demo-api",
+          "host_port": null,
+          "container_port": 9000
+        },
+        {
+          "name": "vstda-agent",
+          "image": "grout2026/vstda:latest",
+          "host_port": 48217,
+          "container_port": 3000
+        },
+        {
+          "name": "vstda-cloudflared",
+          "image": null,
+          "host_port": null,
+          "container_port": null
+        },
+        {
+          "name": null,
+          "role": "second cloudflared container",
+          "routes": null
+        }
+      ]
+    },
+    {
+      "vmid": 104,
+      "node": "High",
+      "proxmox_name": "Copy-of-VM-DEV-PLAYGROUND",
+      "hostname": "dev",
+      "ips": [
+        "192.168.1.241",
+        "192.168.1.183"
+      ],
+      "mac": "BC:24:11:E0:D8:54",
+      "cores": 2,
+      "memory_mib": 4096,
+      "disk_size_source": "52G",
+      "os": "Ubuntu 24.04.5",
+      "state_snapshot": null,
+      "services_observed": [
+        "Jenkins:8080",
+        "webhook/Node:9000 ownership unconfirmed",
+        "node_exporter:9100",
+        "SSH",
+        "distro and snap Docker recorded"
+      ],
+      "notes": [
+        ".241 static; .183 DHCP observed",
+        "Duplicate hostname and machine ID with VM103",
+        "Separate Health Helper process unverified",
+        "Docker ownership and Jenkins definitions unknown"
+      ],
+      "verified_at": null
+    }
+  ],
+  "planned_workloads": [
+    {
+      "name": "nextcloud",
+      "placement": null,
+      "status": "requested; absent from snapshot"
+    }
+  ],
+  "backup_coverage": null
+}
