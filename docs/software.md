@@ -4,7 +4,7 @@ Placements and modes marked confirmed come from the December 9, 2026 user walkth
 
 | Software | Purpose and placement | Execution / connectivity | Missing answers |
 | --- | --- | --- | --- |
-| Jenkins | Service checks and redeployment; Jenkins VM (VM104) | Confirmed host OS; SSH to dev VM; talks to deployment API | [Service runbook](../services/jenkins/README.md): Dec9 systemd/home/port/readiness observations; package/release, API, job identity/config/schedules, retries, successful build and tested backup/restore still missing |
+| Jenkins | Service checks and redeployment; Jenkins VM (VM104) | Confirmed host OS; SSH to dev VM; talks to deployment API | [Service runbook](../services/jenkins/README.md): Dec9 systemd/home/port/readiness observations; package/release, API, demo-health-job shell command/targets (identity and H/2 schedule confirmed Dec12), retries, successful build and tested backup/restore still missing |
 | Docker | Application runtime; dev VM (VM103) and separate NFS VM | Confirmed on both hosts | Installation ownership, versions, Compose definitions, startup and restart policies |
 | Astro calculator / change calculator | Calculator apps; dev VM | Confirmed Docker; share network with Demo API tunnel | Source/images, actual network names, ingress, config and persistence |
 | Demo API | Demo API workload; dev VM | Confirmed Docker and Cloudflare tunnel; network shared with calculators | Host mapping, routes, lifecycle definition; relationship to historical host Node9000 unknown |

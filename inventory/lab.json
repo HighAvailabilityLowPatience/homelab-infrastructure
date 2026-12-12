@@ -280,6 +280,26 @@
         "job_identity": null,
         "job_count_verified": null,
         "backup_restore_tested": false
+      },
+      "job_configuration_user_confirmed": {
+        "reported_date": "2026-12-12",
+        "configured_job_count": 1,
+        "jobs": [
+          {
+            "name": "demo-health-job",
+            "type": "Freestyle",
+            "enabled": true,
+            "schedule": "H/2 * * * *",
+            "schedule_description_user": "every two minutes",
+            "build_action": "Shell command",
+            "shell_command": null,
+            "source_control": null,
+            "concurrent_builds": false,
+            "post_build_actions": []
+          }
+        ],
+        "source": "user-supplied current settings; not live rechecked",
+        "build_success_verified": false
       }
     },
     {

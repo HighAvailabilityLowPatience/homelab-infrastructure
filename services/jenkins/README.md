@@ -110,6 +110,8 @@ No restore was tested on this VM. This service-data procedure is separate from [
 
 ## Job capture and remaining gaps
 
-Capture sanitized job names/types, source/Jenkinsfile references, triggers/schedules, target allowlists, credential **reference names**, SSH host verification, timeouts, retry/cooldown/locking behavior and last safe successful build evidence. Store raw exports and credential material outside Git.
+The December 12 user update confirms one enabled Freestyle job, `demo-health-job`, scheduled `H/2 * * * *` (every two minutes), with a shell build action, no source control, disabled concurrent builds and no post-build actions. See the [job settings](../../ci/jenkins/README.md#current-job-settings). This supplements the incomplete December 9 notes; it does not establish build success.
 
-Still missing: installed release/package source; actual configuration/drop-ins; complete job identity/configuration; deployment API identity, endpoint and authentication; exact targets/retry policy; plugin/tool/agent inventory; off-VM backup destination/retention; tested recovery and build validation. Do not conflate the deployment API with Demo API or Python integration API. A separate Health Helper process remains unverified.
+Capture the shell command body, target allowlists, credential **reference names**, SSH host verification, timeouts, retry/cooldown/locking behavior and last safe successful build evidence. Store raw exports and credential material outside Git.
+
+Still missing: installed release/package source; actual configuration/drop-ins; job shell command and remaining configuration; deployment API identity, endpoint and authentication; exact targets/retry policy; plugin/tool/agent inventory; off-VM backup destination/retention; tested recovery and build validation. Do not conflate the deployment API with Demo API or Python integration API. A separate Health Helper process remains unverified.

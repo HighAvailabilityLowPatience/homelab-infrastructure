@@ -10,7 +10,7 @@
 | Next | Monitoring pipeline | Scrape targets, retention, Alloy execution mode and Loki/Alloy/rsyslog flow; clarify ambiguous “Loki rslog” wording and Windows agent |
 | Next | NFS logging gap | Verify current collection on NFS VM, then plan/configure missing forwarding as a separate authorized implementation task; no installation performed here |
 | Next | Unidentified software | Locate additional Grafana instances and Python integration API; keep separate from Jenkins deployment API |
-| Next | Jenkins on host OS | Deployment API identity/endpoint/auth, job identity/config/schedules, exact SSH targets/retries, package/release/overrides/plugins, safe build evidence and tested off-VM backup/recovery; home /var/lib/jenkins and systemd startup reported Dec9; Health Helper existence |
+| Next | Jenkins on host OS | Deployment API identity/endpoint/auth, demo-health-job shell command/targets (identity and H/2 schedule confirmed Dec12), exact SSH targets/retries, package/release/overrides/plugins, safe build evidence and tested off-VM backup/recovery; home /var/lib/jenkins and systemd startup reported Dec9; Health Helper existence |
 | Next | Recovery | Backup coverage, storage, schedule, retention, restore history; HA/replication |
 | First | NFS/Nextcloud VM identity | VMID, node, IP, OS, resources, NFS role, exports/mounts; do not infer storage layout |
 | Next | Nextcloud on NFS VM | Docker definitions, database/storage, startup, health, backup/recovery and tunnel topology |
