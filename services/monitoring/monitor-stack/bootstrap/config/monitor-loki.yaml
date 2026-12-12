@@ -1,0 +1,10 @@
+apiVersion: 1
+datasources:
+  - name: Monitor Loki
+    uid: loki-monitor
+    type: loki
+    access: proxy
+    url: http://127.0.0.1:3100
+    editable: true
+    jsonData:
+      maxLines: 1000

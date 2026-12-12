@@ -1,0 +1,11 @@
+[Unit]
+Description=alloy centralized logging
+After=network-online.target
+[Service]
+ExecStart=/home/vireogod/log-stack/bin/alloy run --server.http.listen-addr=127.0.0.1:12345 --storage.path=/home/vireogod/log-stack/data/alloy /home/vireogod/log-stack/config.alloy
+Restart=on-failure
+RestartSec=5
+MemoryMax=600M
+Environment=GOMAXPROCS=2
+[Install]
+WantedBy=default.target

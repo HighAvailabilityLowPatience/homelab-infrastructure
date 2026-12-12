@@ -1,0 +1,24 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'linux'
+    static_configs:
+      - targets: ['192.168.1.236:9100']  # Linux node exporter
+
+  - job_name: 'windows'
+    static_configs:
+      - targets: ['192.168.1.225:9182']  # Windows exporter
+
+  - job_name: 'baremetal1'
+    static_configs:
+      - targets: ['192.168.1.215:9100']  # Only if exporter installed
+
+  - job_name: 'baremetal2'
+    static_configs:
+      - targets: ['192.168.1.217:9100']  # Only if exporter installed
+
+  - job_name: 'router'
+    static_configs:
+      - targets: ['192.168.1.1:9100']    # Only if SNMP/exporter installed
+

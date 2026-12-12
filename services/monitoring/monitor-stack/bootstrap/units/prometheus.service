@@ -1,0 +1,16 @@
+[Unit]
+Description=Prometheus
+After=network-online.target
+
+[Service]
+User=vireogod
+ExecStart=/home/vireogod/prometheus_install/prometheus/prometheus \
+  --config.file=/home/vireogod/prometheus_install/prometheus/prometheus.yml \
+  --storage.tsdb.path=/home/vireogod/prometheus_install/prometheus_data \
+  --web.console.templates=/home/vireogod/prometheus_install/prometheus/consoles \
+  --web.console.libraries=/home/vireogod/prometheus_install/prometheus/console_libraries
+
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

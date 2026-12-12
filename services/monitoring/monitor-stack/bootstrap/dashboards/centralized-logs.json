@@ -1,0 +1,154 @@
+{
+  "uid": "monitor-logs",
+  "title": "Centralized Logs",
+  "schemaVersion": 39,
+  "version": 2,
+  "refresh": "30s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Log volume by host",
+      "type": "timeseries",
+      "datasource": {
+        "type": "loki",
+        "uid": "loki-monitor"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (host) (count_over_time({job=\"remote-syslog\",source_ip=~\"$source_ip\",host=~\"$host\"}[$__auto]))",
+          "queryType": "range"
+        }
+      ],
+      "options": {}
+    },
+    {
+      "id": 2,
+      "title": "Errors and failures",
+      "type": "timeseries",
+      "datasource": {
+        "type": "loki",
+        "uid": "loki-monitor"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (host) (count_over_time({job=\"remote-syslog\",source_ip=~\"$source_ip\",host=~\"$host\"} |~ \"(?i)error|fatal|panic|failed|segfault|out of memory\" [$__auto]))",
+          "queryType": "range"
+        }
+      ],
+      "options": {}
+    },
+    {
+      "id": 3,
+      "title": "Recent logs",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "loki-monitor"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 24,
+        "h": 16
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{job=\"remote-syslog\",source_ip=~\"$source_ip\",host=~\"$host\",program=~\"$program\"} |= \"$search\"",
+          "queryType": "range"
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "sortOrder": "Descending"
+      }
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "source_ip",
+        "label": "Sender IP",
+        "type": "query",
+        "datasource": {
+          "type": "loki",
+          "uid": "loki-monitor"
+        },
+        "query": "label_values({job=\"remote-syslog\"}, source_ip)",
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      },
+      {
+        "name": "host",
+        "label": "Host",
+        "type": "query",
+        "datasource": {
+          "type": "loki",
+          "uid": "loki-monitor"
+        },
+        "query": "label_values({job=\"remote-syslog\"}, host)",
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      },
+      {
+        "name": "program",
+        "label": "Program",
+        "type": "query",
+        "datasource": {
+          "type": "loki",
+          "uid": "loki-monitor"
+        },
+        "query": "label_values({job=\"remote-syslog\"}, program)",
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": true,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      },
+      {
+        "name": "search",
+        "label": "Search text",
+        "type": "textbox",
+        "query": "",
+        "current": {
+          "text": "",
+          "value": ""
+        }
+      }
+    ]
+  }
+}

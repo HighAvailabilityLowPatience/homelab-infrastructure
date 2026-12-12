@@ -1,0 +1,11 @@
+[Unit]
+Description=loki centralized logging
+After=network-online.target
+[Service]
+ExecStart=/home/vireogod/log-stack/bin/loki -config.file=/home/vireogod/log-stack/loki.yaml
+Restart=on-failure
+RestartSec=5
+MemoryMax=1G
+Environment=GOMAXPROCS=2
+[Install]
+WantedBy=default.target

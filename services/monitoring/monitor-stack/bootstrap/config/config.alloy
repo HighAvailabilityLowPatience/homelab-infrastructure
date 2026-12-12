@@ -1,0 +1,45 @@
+logging {
+  level = "warn"
+}
+local.file_match "remote" {
+  path_targets = [
+    { "__path__" = "/var/log/remote/*/*.log", "job" = "remote-syslog", "source_ip" = "unknown" },
+    { "__path__" = "/var/log/remote/by-source/*/*/*.log", "job" = "remote-syslog" },
+  ]
+  sync_period = "10s"
+}
+loki.source.file "remote" {
+  targets = local.file_match.remote.targets
+  forward_to = [loki.process.remote.receiver]
+}
+loki.process "remote" {
+  stage.regex {
+    source = "filename"
+    expression = "/var/log/remote/(?P<host>[^/]+)/(?P<program>[^/]+)\\.log$"
+  }
+  stage.regex {
+    source = "filename"
+    expression = "/var/log/remote/by-source/(?P<source_ip>[^/]+)/(?P<host>[^/]+)/(?P<program>[^/]+)\\.log$"
+  }
+  stage.labels {
+    values = { host = "", program = "", source_ip = "" }
+  }
+  stage.regex {
+    expression = "^(?P<timestamp>\\S+) "
+  }
+  stage.timestamp {
+    source = "timestamp"
+    format = "RFC3339Nano"
+    action_on_failure = "skip"
+  }
+  stage.drop {
+    older_than = "168h"
+    drop_counter_reason = "outside_retention"
+  }
+  forward_to = [loki.write.local.receiver]
+}
+loki.write "local" {
+  endpoint {
+    url = "http://127.0.0.1:3100/loki/api/v1/push"
+  }
+}
