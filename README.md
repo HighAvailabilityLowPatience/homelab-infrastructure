@@ -11,7 +11,7 @@ The repository is designed to cover the full lifecycle:
 - Use Jenkins to run SSH health checks and a bounded application redeploy when appropriate.
 - Maintain separate operator-controlled Proxmox backup and restore procedures.
 
-**Current contents:** architecture documentation, a machine-readable inventory snapshot, checklists, and templates. Runnable Terraform configurations, bootstrap scripts, deployments, health checks, and Jenkins pipelines are still to be added.
+**Current contents:** architecture and inventory, a [Linux baseline script](bootstrap/linux/README.md), the captured [Jenkins health job](ci/jenkins/jobs/README.md), and service/deployment/recovery guides. Terraform resources, Windows baseline automation and application deployment definitions are still to be added.
 
 ## Find your way around
 
@@ -20,7 +20,7 @@ The repository is designed to cover the full lifecycle:
 | [docs/](docs/) | [Architecture](docs/architecture.md), a [phased checklist](docs/plan.md), [known gaps](docs/gaps.md), a [software inventory](docs/software.md), and [inventory source details](docs/source.md). |
 | [inventory/](inventory/) | [lab.json](inventory/lab.json), containing the documented network, Proxmox nodes, five VMID-known VMs plus the separately confirmed NFS/Nextcloud VM, historical observations, and user-confirmed software. The [inventory guide](inventory/README.md) explains unknown values and verification fields. |
 | [infrastructure/](infrastructure/) | [terraform/](infrastructure/terraform/), with guidance for selecting a provider and state backend, importing existing VMs, and reviewing plans before making changes. |
-| [bootstrap/](bootstrap/) | [linux/](bootstrap/linux/) and [windows/](bootstrap/windows/), with requirements for host setup: packages, users, remote access, firewall rules, mounts, and startup order. |
+| [bootstrap/](bootstrap/) | [linux/](bootstrap/linux/) and [windows/](bootstrap/windows/), with the Linux baseline script and Windows host setup guidance. |
 | [services/](services/) | Shared service documentation grouped into [windows/](services/windows/) for DNS, file services, and management; [monitoring/](services/monitoring/) for metrics, dashboards, and logs; [jenkins/](services/jenkins/) for the Jenkins host service; and [development/](services/development/) for container runtime, tunnels, and host utilities. Each guide identifies configuration and startup details to capture. |
 | [deployments/](deployments/) | Application-specific placement notes and a reusable [lifecycle template](deployments/TEMPLATE.md) for source revisions, images, dependencies, ports, storage, secret references, deployment commands, health checks, and rollback. |
 | [health/](health/) | [checks/](health/checks/) defines the requirements for read-only SSH checks. [remediation/](health/remediation/) defines limited application redeployment, including locking, cooldown, timeout, post-check, and escalation. |
