@@ -2,6 +2,24 @@
 
 Jenkins runs directly on VM104's OS and coordinates SSH service checks on the development VM and redeployment through Demo API (identified by the December 12 supplied script). It is not a Docker workload. Pipeline design belongs in [ci/jenkins](../../ci/jenkins/README.md); intended limits belong in [bounded remediation](../../health/remediation/README.md).
 
+## Fresh Jenkins VM after the baseline
+
+The supplied [bootstrap-jenkins.sh](bootstrap-jenkins.sh) installs Jenkins on a **fresh Ubuntu 24.04 VM**, after the [Linux baseline](../../bootstrap/linux/README.md). It refuses an installed Jenkins package, an existing home `config.xml`, or a custom top-level Jenkins systemd unit. It is not an upgrade or restore script; do not run it over the current Jenkins VM.
+
+From this directory on the fresh VM:
+
+```sh
+sudo bash bootstrap-jenkins.sh
+```
+
+The script installs Java21 first, adds the signed official Jenkins LTS APT repository, installs the available LTS package, sets home `/var/lib/jenkins` and port8080 in a systemd drop-in, enables boot startup, and waits for the login page to return HTTP200. The package creates the Jenkins user and service. It does not print the unlock password; it prints the command to read it privately.
+
+Then open `http://<VM-IP>:8080` from your management computer and finish the setup wizard. Review firewall access separately. Create/configure [demo-health-job](../../ci/jenkins/README.md), its required tools (`curl`, `jq`, `ssh`, `mktemp`), SSH credentials/host keys and `NTFY_URL` separately; this installer creates no jobs, plugins, credentials or restored data. Baseline SSH access for your administrator does not give the Jenkins service account remote access.
+
+An optional `JENKINS_VERSION` environment variable selects an available APT package version. Check that release's Java requirements first: the script always installs Java21, so an older selected release may be incompatible. The default LTS package is not pinned and may change between installations. The Java17 observation below describes the old server, not this fresh installation.
+
+Saved December 12, 2026, byte-for-byte from the supplied script. Bash syntax, content/secret-pattern checks and documentation links were checked; installation, login, reboot and builds have not been tested here. A failed install may leave packages, the repository or drop-in behind; review partial state before retrying. No whole-install rollback is provided.
+
 ## Inspection record — December 9, 2026
 
 The supplied inspection notes report the following. These were not rechecked when this runbook was saved on December 12.
@@ -33,7 +51,7 @@ java -version
 
 Keep resulting raw configuration and logs outside Git; review them for credentials before sharing. Use systemd drop-ins through `sudo systemctl edit jenkins` for deliberate local configuration changes rather than editing the vendor unit. Recorded home and port are `/var/lib/jenkins` and `8080`; capture the actual override before recreating it.
 
-For a replacement host, choose a Jenkins release, configure its official package repository, and select Java supported by that exact release. Java 17 is a historical runtime observation, not a current installation recommendation. The [official Linux installation guide](https://www.jenkins.io/doc/book/installing/linux/) and [Java support policy](https://www.jenkins.io/doc/book/platform-information/support-policy-java/) were reviewed December 12, 2026; check them again for the selected release. No turnkey install recipe is provided until package/release provenance is known. A fresh installation uses the setup wizard; recovery restores existing state before first startup.
+For a replacement host, choose a Jenkins release, configure its official package repository, and select Java supported by that exact release. Java 17 is a historical runtime observation, not a current installation recommendation. The [official Linux installation guide](https://www.jenkins.io/doc/book/installing/linux/) and [Java support policy](https://www.jenkins.io/doc/book/platform-information/support-policy-java/) were reviewed December 12, 2026; check them again for the selected release. The fresh-install script above uses the official LTS repository; it does not establish the existing server's original package/release provenance. A fresh installation uses the setup wizard; recovery restores existing state before first startup.
 
 ## Startup and dependencies
 
