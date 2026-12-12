@@ -12,6 +12,13 @@
       "date": "2026-12-09",
       "status": "user-confirmed current information; not independently live verified",
       "precedence": "Supersedes snapshot on explicitly confirmed software placement and execution mode; original VM hardware and observed ports remain historical."
+    },
+    "jenkins_inspection_notes": {
+      "inspection_date": "2026-12-09",
+      "recorded_date": "2026-12-12",
+      "source": "user-supplied Jenkins inspection notes",
+      "live_rechecked": false,
+      "scope": "Reported service/startup/HTTP readiness; no build validation or maintenance performed"
     }
   },
   "network": {
@@ -244,9 +251,36 @@
         "jobs_targets_retry_policy": null
       },
       "source": "user_walkthrough_2026-12-09",
-      "install_config_startup": null,
-      "health_update": null,
-      "data_backup_recovery": null
+      "install_config_startup": "Reported systemd service enabled; home /var/lib/jenkins, port8080, Java17; installation provenance/version and actual overrides unverified. See services/jenkins/README.md.",
+      "health_update": "Service/HTTP/readiness checks passed Dec9 per notes; builds unverified. Upgrade procedure proposed, not executed.",
+      "data_backup_recovery": "Home /var/lib/jenkins; protected off-VM backup and version-matched recovery proposed, untested. No archive/key/raw export in Git.",
+      "inspection_report": {
+        "date": "2026-12-09",
+        "service": "jenkins.service",
+        "enabled": true,
+        "wanted_by": "multi-user.target",
+        "exec_start": "/usr/bin/jenkins",
+        "user": "jenkins",
+        "home": "/var/lib/jenkins",
+        "port": 8080,
+        "java_observed": "17",
+        "jenkins_version": null,
+        "package_repository": null,
+        "restart": "on-failure",
+        "requires": [
+          "network.target"
+        ],
+        "after": [
+          "network.target"
+        ],
+        "network_online_guaranteed": false,
+        "service_http_readiness_checks": "passed per supplied inspection",
+        "build_success_verified": false,
+        "anonymous_jobs_api_http_status": 403,
+        "job_identity": null,
+        "job_count_verified": null,
+        "backup_restore_tested": false
+      }
     },
     {
       "id": "docker-dev",
