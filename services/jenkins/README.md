@@ -1,6 +1,6 @@
 # Jenkins service runbook
 
-Jenkins runs directly on VM104's OS and coordinates SSH service checks on the development VM and redeployment through an unidentified API. It is not a Docker workload. Pipeline design belongs in [ci/jenkins](../../ci/jenkins/README.md); intended limits belong in [bounded remediation](../../health/remediation/README.md).
+Jenkins runs directly on VM104's OS and coordinates SSH service checks on the development VM and redeployment through Demo API (identified by the December 12 supplied script). It is not a Docker workload. Pipeline design belongs in [ci/jenkins](../../ci/jenkins/README.md); intended limits belong in [bounded remediation](../../health/remediation/README.md).
 
 ## Inspection record — December 9, 2026
 
@@ -112,6 +112,6 @@ No restore was tested on this VM. This service-data procedure is separate from [
 
 The December 12 user update confirms one enabled Freestyle job, `demo-health-job`, scheduled `H/2 * * * *` (every two minutes), with a shell build action, no source control, disabled concurrent builds and no post-build actions. See the [job settings](../../ci/jenkins/README.md#current-job-settings). This supplements the incomplete December 9 notes; it does not establish build success.
 
-Capture the shell command body, target allowlists, credential **reference names**, SSH host verification, timeouts, retry/cooldown/locking behavior and last safe successful build evidence. Store raw exports and credential material outside Git.
+The [captured script and guide](../../ci/jenkins/jobs/README.md) identify Astro/change targets, Demo API endpoints, VM-local token lookup, timeouts and retry behavior. It makes one redeployment attempt per app per run; no cross-run cooldown is implemented. Verify SSH host-key policy, runtime prerequisites and last safe successful build evidence. Store raw exports and credential material outside Git.
 
-Still missing: installed release/package source; actual configuration/drop-ins; job shell command and remaining configuration; deployment API identity, endpoint and authentication; exact targets/retry policy; plugin/tool/agent inventory; off-VM backup destination/retention; tested recovery and build validation. Do not conflate the deployment API with Demo API or Python integration API. A separate Health Helper process remains unverified.
+Still missing: installed release/package source; actual configuration/drop-ins; effective job environment/SSH configuration and last successful build; deployment API implementation and locking; plugin/tool/agent inventory; off-VM backup destination/retention; tested recovery and build validation. The supplied job confirms Demo API is its deployment API; the Python integration API remains separately unidentified. A separate Health Helper process remains unverified.

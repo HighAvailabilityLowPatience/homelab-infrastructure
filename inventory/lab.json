@@ -244,11 +244,13 @@
       "name": "Jenkins",
       "placement": "vm104",
       "execution_mode": "host_os",
-      "purpose": "SSH health checks on dev VM and redeployment of failed services through an API",
+      "purpose": "Uses Demo API to monitor and recover Astro/change calculators; does not recover Demo API itself",
       "connectivity": {
         "ssh_target": "vm103",
-        "deployment_api": "identity/endpoint/auth unknown; distinct identity unresolved",
-        "jobs_targets_retry_policy": null
+        "deployment_api": "Demo API; public GET /v1/apps/{astro|change}/status, local POST http://127.0.0.1:9000/v1/deployments/{astro|change} inside demo-api container",
+        "jobs_targets_retry_policy": "demo-health-job checks astro/change; two explicit down observations, one redeployment per app per run, ten status verifications; no cross-run cooldown",
+        "ssh_destination": "vireo@192.168.1.236",
+        "authentication": "Token read inside demo-api from API_TOKEN_FILE; no token value supplied"
       },
       "source": "user_walkthrough_2026-12-09",
       "install_config_startup": "Reported systemd service enabled; home /var/lib/jenkins, port8080, Java17; installation provenance/version and actual overrides unverified. See services/jenkins/README.md.",
@@ -292,10 +294,22 @@
             "schedule": "H/2 * * * *",
             "schedule_description_user": "every two minutes",
             "build_action": "Shell command",
-            "shell_command": null,
+            "shell_command": "ci/jenkins/jobs/demo-health-job.sh",
             "source_control": null,
             "concurrent_builds": false,
-            "post_build_actions": []
+            "post_build_actions": [],
+            "script_capture": {
+              "date": "2026-12-12",
+              "source": "user-supplied shell script",
+              "notification_destination": "NTFY_URL supplied through Jenkins environment; original hard-coded topic omitted from Git",
+              "deployed_from_repository": false,
+              "executed_for_validation": false
+            },
+            "monitored_app_ids": [
+              "astro",
+              "change"
+            ],
+            "cross_run_cooldown": false
           }
         ],
         "source": "user-supplied current settings; not live rechecked",
@@ -570,7 +584,6 @@
     }
   ],
   "unidentified_software": [
-    "Jenkins deployment API (do not conflate with Demo API or Python integration API)",
     "Additional Grafana instances",
     "Python integration API"
   ]

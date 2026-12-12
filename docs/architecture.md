@@ -18,7 +18,7 @@ User-confirmed software placement comes from the December 9, 2026 walkthrough. V
 
 The first management URL is `https://proxmox1.vireo.local:8006/`; the second source entry repeats it and remains unverified. Do not assign the NFS VM to a Proxmox node without evidence. HA and replication remain unknown.
 
-Jenkins runs directly on its VM OS. It SSHs into the development VM for service health checks and talks to an API to redeploy failed services. That API's identity, endpoint, authentication, jobs, exact targets and retry behavior are unknown; it must not be assumed to be the Demo API or Python integration API. Bounded remediation is the intended policy, not a verified property of existing jobs.
+Jenkins runs directly on its VM OS. It SSHs into the development VM for service health checks and talks to an API to redeploy failed services. The December 12 supplied demo-health-job script identifies Demo API as the API for Astro/change calculator checks and redeployment. It checks public status endpoints, then SSHs to dev and calls the local deployment endpoint from inside demo-api using a token read there. It allows one redeployment per affected app per run, with no cross-run cooldown. See the [job guide](../ci/jenkins/jobs/README.md); runtime success is unverified.
 
 On the development VM, Docker runs Astro calculator, change calculator, Demo API and VSTDA agent. VSTDA and its tunnel use a separate Docker network from the Demo API tunnel network shared with both calculators. These are descriptive groupings; actual network names, tunnel identities, hostnames and ingress rules are unknown. Calculator exposure through particular routes is not confirmed.
 
